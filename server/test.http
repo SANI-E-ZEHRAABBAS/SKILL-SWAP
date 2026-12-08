@@ -1,0 +1,147 @@
+### Register
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Test Student",
+  "email": "test@example.com",
+  "password": "123456",
+  "university": "SHU"
+}
+
+### Login
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "123456"
+}
+### Me
+GET http://localhost:5000/api/auth/me
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTRhMDUwNWRmMTY0ZWM2NjYzZTBjMSIsImlhdCI6MTc5NjUxNDA2MiwiZXhwIjoxNzk3MTE4ODYyfQ.c3SciA7Q2xu055MmsMq2AzeqAarIhwnFoyrZ-DCM6r4
+
+### Add skill
+POST http://localhost:5000/api/skills
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTRhMDUwNWRmMTY0ZWM2NjYzZTBjMSIsImlhdCI6MTc5NjU1NjU0MSwiZXhwIjoxNzk3MTYxMzQxfQ.djRgJ4rFJVv_yHvc20CkYFu0zJ_bCIsihVmdjKmBHIc
+
+{
+  "name": "Photoshop",
+  "category": "Design",
+  "level": "expert",
+  "type": "teach",
+  "description": "Photo editing and posters"
+}
+
+### Add learn skill
+POST http://localhost:5000/api/skills
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTRhMDUwNWRmMTY0ZWM2NjYzZTBjMSIsImlhdCI6MTc5NjU1NjU0MSwiZXhwIjoxNzk3MTYxMzQxfQ.djRgJ4rFJVv_yHvc20CkYFu0zJ_bCIsihVmdjKmBHIc
+
+{
+  "name": "Java",
+  "category": "Programming",
+  "level": "beginner",
+  "type": "learn"
+}
+
+### My skills
+GET http://localhost:5000/api/skills/mine
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTRhMDUwNWRmMTY0ZWM2NjYzZTBjMSIsImlhdCI6MTc5NjU1NjU0MSwiZXhwIjoxNzk3MTYxMzQxfQ.djRgJ4rFJVv_yHvc20CkYFu0zJ_bCIsihVmdjKmBHIc
+
+### Register friend
+POST http://localhost:5000/api/auth/register
+Content-Type: application/json
+
+{
+  "name": "Ali Friend",
+  "email": "friend@example.com",
+  "password": "123456",
+  "university": "SHU",
+  "department": "Computer Science"
+}
+
+### Login friend
+POST http://localhost:5000/api/auth/login
+Content-Type: application/json
+
+{
+  "email": "friend@example.com",
+  "password": "123456"
+}
+
+### Friend adds Java
+POST http://localhost:5000/api/skills
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTU0ODU0YTFmYmJkMmZjNTIyYWQ3MiIsImlhdCI6MTc5NjU1NzA0NCwiZXhwIjoxNzk3MTYxODQ0fQ.7ftGp2SKGuiW0Q0RftlanoWkK7bbZ3i-Rc7yrFg2Iwc
+
+{
+  "name": "Java",
+  "category": "Programming",
+  "level": "expert",
+  "type": "teach",
+  "description": "Core Java and OOP"
+}
+
+### Search Java teachers
+GET http://localhost:5000/api/skills?search=java&type=teach
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTRhMDUwNWRmMTY0ZWM2NjYzZTBjMSIsImlhdCI6MTc5NjU1NzIxMiwiZXhwIjoxNzk3MTYyMDEyfQ.cBUOGMk8VFDK6BzK1QurtkN17RnORhrPaoCSuL7z44Q
+
+### Send request
+POST http://localhost:5000/api/requests
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTRhMDUwNWRmMTY0ZWM2NjYzZTBjMSIsImlhdCI6MTc5NjU1OTAwNywiZXhwIjoxNzk3MTYzODA3fQ.VGNi5QCHaCnR64FXFNoHfhLwCjKxd7icqBwWyyBmle4
+
+{
+  "receiver": "6b154854a1fbbd2fc522ad72",
+  "offeredSkill": "Photoshop",
+  "requestedSkill": "Java",
+  "message": "I will teach you Photoshop, you teach me Java",
+  "proposedSchedule": "Saturday 5 PM"
+}
+
+### Friend accepts
+PUT http://localhost:5000/api/requests/6b1550b8bcf0818580b759b9/status
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTU0ODU0YTFmYmJkMmZjNTIyYWQ3MiIsImlhdCI6MTc5NjU1OTMzNiwiZXhwIjoxNzk3MTY0MTM2fQ.mRM3ZBYy2iR-yxJV9QHRahAY3GogB6LoxtAFnRkOC5U
+
+{
+  "status": "accepted"
+}
+### In progress
+PUT http://localhost:5000/api/requests/6b1550b8bcf0818580b759b9/status
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTU0ODU0YTFmYmJkMmZjNTIyYWQ3MiIsImlhdCI6MTc5NjU1OTMzNiwiZXhwIjoxNzk3MTY0MTM2fQ.mRM3ZBYy2iR-yxJV9QHRahAY3GogB6LoxtAFnRkOC5U
+
+
+{
+  "status": "in_progress"
+}
+
+### Friend completes
+PUT http://localhost:5000/api/requests/6b1550b8bcf0818580b759b9/status
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTU0ODU0YTFmYmJkMmZjNTIyYWQ3MiIsImlhdCI6MTc5NjU1OTMzNiwiZXhwIjoxNzk3MTY0MTM2fQ.mRM3ZBYy2iR-yxJV9QHRahAY3GogB6LoxtAFnRkOC5U
+
+{
+  "status": "completed"
+}
+
+### First user completes
+PUT http://localhost:5000/api/requests/6b1550b8bcf0818580b759b9/status
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTRhMDUwNWRmMTY0ZWM2NjYzZTBjMSIsImlhdCI6MTc5NjU2MDAxMCwiZXhwIjoxNzk3MTY0ODEwfQ.MSNRNYTE63eWqiynlgnDkxvgcBsgeMuLyaIEw89tHMQ
+
+{
+  "status": "completed"
+}
+
+### Send message
+POST http://localhost:5000/api/messages/6b1550b8bcf0818580b759b9
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6IjZiMTU0ODU0YTFmYmJkMmZjNTIyYWQ3MiIsImlhdCI6MTc5NjU2MTIwOCwiZXhwIjoxNzk3MTY2MDA4fQ.NB62DLg0cCGldOpAw_soOMO1iRkqGQHpg1UtUxvKQTY
+
+{
+  "text": "Hi! When can we start?"
+}
